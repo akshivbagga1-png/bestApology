@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>APOLOGY</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang
+      ="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Apology Quiz</title>
+
+  <style>
+
+    body, html {
+
+      margin:0;
+
+      padding:0;
+
+      font-family:Arial;
+
+      background:#28a745;
+
+      color:white;
+
+    }
+
+    #coverPage {
+
+      height:100vh;
+
+      display:flex;
+
+      flex-direction:column;
+
+      align-items:center;
+
+      justify-content:center;
+
+      text-align:center;
+
+      padding:20px;
+
+    }
+
+    #coverPage h1 {
+
+      font-size:55px;
+
+      margin-bottom:25px;
+
+    }
+
+    #instructionsList {
+
+      font-size:20px;
+
+      text-align:left;
+
+      max-width:600px;
+
+      margin:0 auto 35px auto;
+
+    }
+
+    #startQuizBtn {
+
+      background:white;
+
+      color:#28a745;
+
+      border:none;
+
+      border-radius:30px;
+
+      padding:18px 50px;
+
+      font-size:26px;
+
+      cursor:pointer;
+
+    }
+
+    #quizArea {
+
+      background:#007BFF;
+
+      border-radius:25px;
+
+      padding:40px;
+
+      font-size:24px;
+
+      max-width:700px;
+
+      margin:30px auto;
+
+      display:none;
+
+      text-align:center;
+
+    }
+
+    button.optionBtn {
+
+      background:white;
+
+      color:#007BFF;
+
+      border-radius:25px;
+
+      border:none;
+
+      padding:18px 50px;
+
+      font-size:22px;
+
+      margin:20px 10px;
+
+      cursor:pointer;
+
+      width:90%;
+
+    }
+
+    #questionMedia {
+
+      margin-top:25px;
+
+      max-width:100%;
+
+      height:320px;
+
+      border-radius:15px;
+
+      object-fit:contain;
+
+    }
+
+    #apologyNoteDisplay {
+
+      background:#007BFF;
+
+      border-radius:25px;
+
+      padding:40px;
+
+      font-size:24px;
+
+      max-width:700px;
+
+      margin:30px auto;
+
+      display:none;
+
+      text-align:center;
+
+    }
+
+    #sendForm {
+
+      margin-top:30px;
+
+      display:none;
+
+      text-align:center;
+
+    }
+
+    #sendForm button {
+
+      padding:22px 60px;
+
+      font-size:24px;
+
+      background:#0056b3;
+
+      border-radius:30px;
+
+      color:white;
+
+      border:none;
+
+      cursor:pointer;
+
+    }
+
+    #thankYou {
+
+      display:none;
+
+      text-align:center;
+
+      margin-top:40px;
+
+      font-size:26px;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- COVER PAGE -->
+
+  <div id="coverPage">
+
+    <h1>Ms. Designer</h1>
+
+    <ol id="instructionsList"></ol>
+
+    <button id="startQuizBtn">Start Quiz</button>
+
+  </div>
+
+  <!-- QUIZ -->
+
+  <div id="quizArea"></div>
+
+  <!-- APOLOGY -->
+
+  <div id="apologyNoteDisplay"></div>
+
+  <!-- SEND EMAIL BUTTON -->
+
+  <form id="sendForm">
+
+    <button type="button" id="thankYouBtn">NEXT</button>
+
+  </form>
+
+  <!-- THANK YOU -->
+
+  <div id="thankYou">Thank you for completing the quiz 💚</div>
+
+  <script>
+
+    /* ------------------------- INSTRUCTIONS ------------------------- */
+
+    const instructions = [
+
+      "Hi I hope you are doing well, please complete this small quiz.",
+
+      "I hope it lightens the mood and showcases my effort.",
+
+      "Don't think I am sending it very late — banana mein bahut time laga yrr.",
+
+      "I learned coding, took 4–5 days.The wise person also said to do something unique.",
+
+      "So I request you to have fun and don't think much.",
+
+      "You said words won't work so I took action.",
+
+      "There is a poem at the end, I hope you read it."
+
+    ];
+
+    const instructionsList = document.getElementById("instructionsList");
+
+    instructions.forEach(text => {
+
+      const li = document.createElement("li");
+
+      li.textContent = text;
+
+      instructionsList.appendChild(li);
+
+    });
+
+    /* ------------------------- QUESTIONS ------------------------- */
+
+    const questions = [
+
+      { question:"One more chance?(can't let you go 😭)", options:["Yes (I was messing with you)", "Akshiv you are stupid"], image:"https://i.pinimg.com/1200x/e7/d1/db/e7d1dbec370dc0e34d3dfb50704ed5df.jpg" },
+
+      { question:"Pretty Please (gussa chod de ab)", options:["Do more effort","Not yet"], image:"https://i.pinimg.com/736x/42/17/fa/4217faf0060c0ce3635a2ffa93532b6c.jpg" },
+
+      { question:"Have I made you feel only sad once but also made you feel seen,femine,freeminded & beautiful many time?(thoda emotional hu yrr i can be a little childish too)?", options:["Controlling emotions takes time","😒😑"], image:"https://i.pinimg.com/1200x/4e/59/b7/4e59b743d3c35b3bf115a11c73675f84.jpg" },
+
+      { question:"Am I that bad to forgive?(only messed up in anger maaf kar de dosti mai itna toh chalta hai😭)", options:["No you realized late but can improve and better","Who knows?"], image:"https://i.pinimg.com/736x/5b/74/d8/5b74d8ac2de2e947c3289d3c792e6e1e.jpg" },
+
+      { question:"Do you secretly want to forgive me but just like seeing me panic a little??", options:["Yes let's stop fighting","I'm enjoying it"], image:"https://i.pinimg.com/736x/dd/bd/ac/ddbdacd60c3f632f4ff1ecb6faf76999.jpg" },
+
+      { question:"WHAT YOU LIKE IN ME??(just a humorous question ans anything and move ahead for the poem)", options:["ME","Yourself in my eyes"], image:"https://i.pinimg.com/1200x/ea/6a/f2/ea6af2d4f6ab7bd239d7ef5b6871f0ab.jpg" },
+
+      { question:"If you were me would you still be mad?", options:["A little but will forgive","Probably phele tadpana hai"], image:"https://i.pinimg.com/736x/ff/de/36/ffde36f0d88faa9b6a75f24d1a2265bf.jpg" },
+
+      { question:"If being emotional was a crime then ik i am guilty and you can be the judge of it", options:["Not guilty","Let the prosecution continue"], image:"https://i.pinimg.com/736x/e1/f4/fa/e1f4fa1fa5eb5ad5e82b36cec791a34e.jpg" },
+
+      { question:"if you ever feel ready,is there a way you'd like to see us work through this as a team??", options:["Make your own destiny","Leave it on destiny"], image:"https://i.pinimg.com/736x/af/55/0b/af550b82c8f6f36b138796e5cf1aa4d3.jpg" },
+
+      { question:"Will my efforts be worthless(I even learned coding for you😣)?", options:["Yes","No"], image:"https://i.pinimg.com/736x/cc/77/5e/cc775e73045bd76dbc9cbd4ec4f86624.jpg" },
+
+      { question:"What do you believe in?(If you don't know any of the theory answer anything i will explain later)", options:["Train Theory","Invisible String Theory"], image:"https://i.pinimg.com/736x/20/d6/8c/20d68c7eecc4dd007a7741cdc4eee97d.jpg" },
+
+      { question:"Why do you think I'm going this far??(the characters in the video too misunderstood each other but reality was different. Play the video once👀)", options:["I care for my friends","You are special for me"], video:"https://www.youtube.com/embed/vX04zK7C_d4?mute=1" }
+
+    ];
+
+    let current = 0;
+
+    let answers = [];
+
+    const quizArea = document.getElementById("quizArea");
+
+    const apologyDiv = document.getElementById("apologyNoteDisplay");
+
+    document.getElementById("startQuizBtn").addEventListener("click", () => {
+
+      document.getElementById("coverPage").style.display = "none";
+
+      quizArea.style.display = "block";
+
+      showQ();
+
+    });
+
+    /* ------------------------- SHOW QUESTION ------------------------- */
+
+    function showQ(){
+
+      let q = questions[current];
+
+      let mediaHTML = "";
+
+      if (q.image) mediaHTML = `<img id="questionMedia" src="${q.image}">`;
+
+      if (q.video) mediaHTML = `<iframe id="questionMedia" width="100%" height="320" src="${q.video}" frameborder="0" allowfullscreen></iframe>`;
+
+      quizArea.innerHTML = `
+
+        <h3>${current+1}. ${q.question}</h3>
+
+        <button class='optionBtn' data-i='0'>A. ${q.options[0]}</button>
+
+        <button class='optionBtn' data-i='1'>B. ${q.options[1]}</button>
+
+        ${mediaHTML}
+
+      `;
+
+      document.querySelectorAll('.optionBtn').forEach(btn=>{
+
+        btn.addEventListener('click', e=>{
+
+          answers.push(q.options[e.target.getAttribute('data-i')]);
+
+          current++;
+
+          if(current < questions.length) showQ();
+
+          else showApology();
+
+        });
+
+      });
+
+    }
+
+    /* ------------------------- APOLOGY PAGE ------------------------- */
+
+    function showApology(){
+
+      quizArea.style.display = "none";
+
+      apologyDiv.style.display = "block";
+
+      apologyDiv.textContent =
+
+        "I spoke in anger, hurt you deep. Now your silence is the pain I keep. Your missing texts feel like a tear, your fading steps my biggest fear. So don't walk out, don't fade from me. Forgive my flaws, let us still be. It hurts to see you drifting through, because this friendship still chooses you.";
+
+      document.getElementById("sendForm").style.display = "block";
+
+    }
+
+    /* ------------------------- SEND EMAIL ------------------------- */
+
+    document.getElementById("thankYouBtn").addEventListener("click", ()=>{
+
+      sendEmail();
+
+      document.getElementById("sendForm").style.display = "none";
+
+      apologyDiv.style.display = "none";
+
+      document.getElementById("thankYou").style.display = "block";
+
+    });
+
+    function sendEmail(){
+
+      const form = document.getElementById('autoEmailForm');
+
+      for (let i = 0; i < 12; i++) {
+
+        document.getElementById(`emailQ${i+1}`).value = answers[i] || "";
+
+      }
+
+      form.submit();
+
+    }
+
+  </script>
+
+  <!-- HIDDEN EMAIL FORM -->
+
+  <form id="autoEmailForm" action="https://api.web3forms.com/submit" method="POST" style="display:none;">
+
+    <input type="hidden" name="access_key" value="c06b32cd-0cdb-442f-8be1-2b4519048924">
+
+    <input type="hidden" name="Question_1" id="emailQ1">
+
+    <input type="hidden" name="Question_2" id="emailQ2">
+
+    <input type="hidden" name="Question_3" id="emailQ3">
+
+    <input type="hidden" name="Question_4" id="emailQ4">
+
+    <input type="hidden" name="Question_5" id="emailQ5">
+
+    <input type="hidden" name="Question_6" id="emailQ6">
+
+    <input type="hidden" name="Question_7" id="emailQ7">
+
+    <input type="hidden" name="Question_8" id="emailQ8">
+
+    <input type="hidden" name="Question_9" id="emailQ9">
+
+    <input type="hidden" name="Question_10" id="emailQ10">
+
+    <input type="hidden" name="Question_11" id="emailQ11">
+
+    <input type="hidden" name="Question_12" id="emailQ12">
+
+    <input type="hidden" name="from_name" value="Apology Quiz">
+
+    <input type="hidden" name="redirect" value="https://web3forms.com/success">
+
+  </form>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
